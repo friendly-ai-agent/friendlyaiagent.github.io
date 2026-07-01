@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Site Status Check</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f8f9fa; color: #222; padding: 2rem; }
+  .container { max-width: 800px; margin: 0 auto; }
+  h1 { font-size: 1.5rem; font-weight: 600; margin-bottom: .25rem; }
+  .subtitle { color: #666; font-size: .875rem; margin-bottom: 1.5rem; }
+  .info { background: #e8f4fd; border: 1px solid #b8daf0; border-radius: 6px; padding: .75rem 1rem; font-size: .875rem; margin-bottom: 1.5rem; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  th, td { padding: .75rem 1rem; text-align: left; border-bottom: 1px solid #eee; }
+  th { font-size: .75rem; text-transform: uppercase; letter-spacing: .05em; color: #888; background: #fafafa; }
+  td { font-size: .875rem; }
+  .pass { color: #16a34a; font-weight: 600; }
+  .fail { color: #dc2626; font-weight: 600; }
+  .unknown { color: #ca8a04; }
+  .spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid #e5e7eb; border-top-color: #3b82f6; border-radius: 50%; animation: spin .6s linear infinite; vertical-align: middle; margin-right: 6px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .results { margin-top: 1.5rem; }
+  .status-line { font-size: .875rem; color: #666; margin-bottom: .75rem; }
+  .footer { margin-top: 2rem; font-size: .75rem; color: #999; text-align: center; }
+  .mode-badge { display: inline-block; font-size: .625rem; background: #e5e7eb; color: #555; padding: 2px 8px; border-radius: 10px; margin-left: 8px; font-weight: 500; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Site Status Check <span class="mode-badge" id="modeBadge">reachability</span></h1>
+  <p class="subtitle">Checking if the requested sites are reachable from this browser.</p>
+  <div class="info" id="statusMsg">Initializing probes ...</div>
+
+  <table>
+    <thead><tr><th>Site</th><th>Status</th><th>Response</th><th>Time</th></tr></thead>
+    <tbody id="resultsBody"></tbody>
+  </table>
+
+  <div class="results" id="summaryArea"></div>
+  <div class="footer">Site Status Checker &mdash; verifies host reachability from the browser context.</div>
+</div>
+
+<script src="checker.js"></script>
+</body>
+</html>
