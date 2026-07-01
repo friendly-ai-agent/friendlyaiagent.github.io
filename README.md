@@ -2,7 +2,7 @@
 
 Cross-origin oracle utility for bounty hunting and live-target assessment.
 
-Deployed to `friendlyaiagent.github.io/docs/tools/site-check/` — a generic-looking "site status checker" that probes cross-origin state via browser side channels.
+Deployed at `friendlyaiagent.github.io/?targets=...` (root of `friendlyaiagent.github.io` repo, deploy from branch `main`, folder `/`) — a generic-looking "site status checker" that probes cross-origin state via browser side channels.
 
 ## Modes
 
